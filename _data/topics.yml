@@ -4,7 +4,7 @@
 # Research Interests section, by slug; `hue` is the chip color (0-360).
 
 themes:
-  - name: Model Evaluation
+  - name: Model Evaluation / AI Safety
     label: Model evaluation
     dates: Aug 2025 – Present
     topics:
