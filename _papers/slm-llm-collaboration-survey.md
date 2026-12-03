@@ -9,7 +9,7 @@ order: 4
 group: preprint
 short: "SLM–LLM Survey"
 image: /images/papers/slm-llm-collaboration-survey.webp
-topics: []
+topics: ["mm-privacy"]
 tags: ["Privacy", "Survey"]
 tldr: I authored the privacy-preserving cloud–edge collaboration section.
 arxiv: '2510.13890'

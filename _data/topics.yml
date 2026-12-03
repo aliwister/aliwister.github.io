@@ -8,18 +8,23 @@ themes:
     label: Model evaluation
     dates: Aug 2025 – Present
     topics:
+      - key: ai-safety
+        name: AI Safety
+        desc: rare LLM failures found with black-box access, concealed intent in LLM agents, and disinformation detectors that fail on dialectal English across 50 dialects
+        hue: 0
+        papers: [behavioral-tails, diffusion-perplexity-aware-attacks, moderation-by-interrogation, dia-harm]
       - key: black-box-eval
         name: Black-Box LLM Evaluation
         desc: sequential Monte Carlo methods, guided by projection and diffusion, that estimate rare LLM failure probabilities using black-box access. Ongoing work advances a reward signal for MCMC that evaluates JEPA world model reliability, and measures how stale caches weaken security interventions after model updates
-        hue: 0
+        hue: 25
         papers: [behavioral-tails, diffusion-perplexity-aware-attacks]
       - key: benchmark-design
         name: Benchmark Design
         desc: contamination-resistant LLM benchmarks built on Transformer asymmetry and dynamic graph construction. Co-developed BLUFF, a benchmark for detecting misinformation in low-resource languages, and a benchmark for complex graph reasoning in LLMs
         hue: 270
-        papers: [contamination-resistant-benchmarks, bluff, dia-harm]
-      - key: agentic-moderation
-        name: Agentic Moderation
+        papers: [contamination-resistant-benchmarks, bluff]
+      - key: agentic-ai
+        name: Agentic AI
         desc: agentic moderation based on self-replay for black-box moderation, and a released, curated dataset of agent social posts
         hue: 300
         papers: [moderation-by-interrogation]
@@ -29,7 +34,7 @@ themes:
     dates: Aug 2022 – Present
     topics:
       - key: icl
-        name: Graph-Based Retrieval & In-Context Learning
+        name: Graph RAG
         desc: a SQL2Text benchmark dataset, and graph-based retrieval and reranking methods that select structurally aligned in-context examples for SLMs and LLMs
         hue: 210
         papers: [gamic, semantic-captioning-sql2text]
@@ -37,7 +42,7 @@ themes:
         name: Multimodal Privacy
         desc: membership inference and image-caption retrieval attacks that expose private-data leakage in multimodal VLM RAG systems across deployment settings
         hue: 165
-        papers: [multimodal-rag-privacy]
+        papers: [multimodal-rag-privacy, slm-llm-collaboration-survey]
 
 # Order of the gray topic chips in the filter bar
 tags:
