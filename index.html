@@ -18,11 +18,11 @@ layout: default
       <a class="chip js-email" href="#" data-u="{{ a.email_user }}" data-d="{{ a.email_domain }}">{% include icon.html name="mail" %} Email</a>
       <a class="chip" href="{{ a.scholar }}">{% include icon.html name="scholar" %} Scholar</a>
       <a class="chip" href="https://github.com/{{ a.github }}">{% include icon.html name="github" %} GitHub</a>
+      <a class="chip" href="{{ a.linkedin }}">{% include icon.html name="linkedin" %} LinkedIn</a>
     </div>
   </aside>
 
   <div class="intro">
-    <h2 class="hello">Hi, I'm Ali <span aria-hidden="true">👋</span></h2>
     <p>
       I am a fifth-year <strong>Ph.D.</strong> student in the
       <a href="https://ist.psu.edu">College of Information Sciences and Technology</a> at
@@ -47,9 +47,6 @@ layout: default
       {% for t in cv.interests %}<li>{{ t }}</li>{% endfor %}
     </ul>
 
-    <p class="callout">
-      Interested in collaborating? Reach out at <strong>{{ a.email_display }}</strong>.
-    </p>
   </div>
 </section>
 
@@ -101,21 +98,6 @@ layout: default
     </div>
   </div>
   <p class="muted small">† equal contribution. Full list on <a href="{{ a.scholar }}">Google Scholar</a>.</p>
-
-  <div class="topic-filter" aria-label="Filter publications by topic">
-    <span class="tf-label"></span>
-    <div class="tf-chips"><a class="chip-all is-active" href="{{ '/' | relative_url }}#publications" data-all>All <span class="count">({{ papers.size }})</span></a></div>
-    {% for th in site.data.topics.themes %}
-    <span class="tf-label">{{ th.label }}</span>
-    <div class="tf-chips">
-      {% for t in th.topics %}{% assign c = papers | where_exp: "p", "p.topics contains t.key" %}<a class="chip-topic" style="--h: {{ t.hue }}" href="{{ '/' | relative_url }}?topic={{ t.key }}#publications" data-topic="{{ t.key }}">{{ t.name }} <span class="count">({{ c.size }})</span></a>{% endfor %}
-    </div>
-    {% endfor %}
-    <span class="tf-label">Topics</span>
-    <div class="tf-chips">
-      {% for g in site.data.topics.tags %}{% assign c = papers | where_exp: "p", "p.tags contains g" %}{% if c.size > 0 %}<a class="chip-tag" href="{{ '/' | relative_url }}?tag={{ g | url_encode }}#publications" data-tag="{{ g }}">{{ g }} <span class="count">({{ c.size }})</span></a>{% endif %}{% endfor %}
-    </div>
-  </div>
 
   {% assign preprints = papers | where: "group", "preprint" %}
   {% assign reviewed = papers | where_exp: "p", "p.group != 'preprint'" %}

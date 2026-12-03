@@ -1,8 +1,9 @@
 interests:
-  - AI Safety
-  - Multi-Agent Systems
-  - RAG & In-Context Learning
-  - Privacy in Multimodal RAG
+  - Black-Box LLM Evaluation
+  - Benchmark Design
+  - Agentic Moderation
+  - Graph-Based Retrieval & ICL
+  - Multimodal Privacy
 
 experience:
   - date: 2022 – present
@@ -43,4 +44,4 @@ teaching:
 
 service:
   - role: Reviewer
-    venues: KDD, RecSys, SDM, TIST, ARR, COLM
+    venues: ICLR 2027, WWW 2027, ARR Oct 2026, RecSys 2025, SIGIR 2025, KDD 2024, ICEGOV 2020, ICEGOV 2019
