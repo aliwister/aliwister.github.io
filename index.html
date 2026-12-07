@@ -23,6 +23,8 @@ layout: default
   </aside>
 
   <div class="intro">
+    <p class="headline">AI Researcher</p>
+    <p class="specialties">AI safety · LLM evaluation · adversarial testing · model privacy · multimodal AI</p>
     <p>
       I am a fifth-year <strong>Ph.D.</strong> student in the
       <a href="https://ist.psu.edu">College of Information Sciences and Technology</a> at
@@ -52,21 +54,76 @@ layout: default
 
 {% assign papers = site.papers | sort: "order" %}
 <section id="research" class="section">
-  <h2 class="section-title">Research Interests</h2>
-  {% for th in site.data.topics.themes %}
-  <div class="theme">
-    <p class="theme-head"><strong>{{ th.name }}</strong>{% if th.dates %}<span class="theme-dates">{{ th.dates }}</span>{% endif %}</p>
-    <ul class="theme-topics">
-      {% for t in th.topics %}
-      <li style="--h: {{ t.hue }}">
-        <a class="topic-name" href="{{ '/' | relative_url }}?topic={{ t.key }}#publications" data-topic="{{ t.key }}">{{ t.name }}</a>:
-        {{ t.desc }}.
-        <span class="theme-refs">{% assign sep = "" %}{% for slug in t.papers %}{% assign p = papers | where: "slug", slug | first %}{% if p %}{{ sep }}<a class="theme-ref" href="{{ p.url | relative_url }}">{{ p.short }}{% if p.group != "preprint" %} ({{ p.venue }}){% endif %}</a>{% assign sep = ", " %}{% endif %}{% endfor %}{% for x in t.extra %}{{ sep }}<a class="theme-ref" href="{{ x.url }}">{{ x.name }}</a>{% assign sep = ", " %}{% endfor %}</span>
+  <h2 class="section-title">Selected Research</h2>
+  <div class="projects">
+    {% for pr in site.data.projects %}
+    {% assign lead = papers | where: "slug", pr.papers[0] | first %}
+    <article class="project">
+      <a class="project-thumb" href="{{ lead.url | relative_url }}"><img src="{{ pr.image | default: lead.image | relative_url }}" alt="Overview figure of {{ pr.title }}" loading="lazy" width="800" height="500"></a>
+      <div class="project-body">
+        <h3 class="project-title">{{ pr.title }}</h3>
+        <dl class="project-facts">
+          <dt>Problem</dt><dd>{{ pr.problem }}</dd>
+          <dt>Approach</dt><dd>{{ pr.approach }}</dd>
+          <dt>Result</dt><dd>{{ pr.result }}</dd>
+        </dl>
+        <div class="project-links">
+          {% for slug in pr.papers %}{% assign q = papers | where: "slug", slug | first %}{% if q %}<a href="{{ q.url | relative_url }}"><span class="venue venue-{{ q.group }}">{{ q.venue }}</span> {{ q.short }}</a>{% endif %}{% endfor %}
+          {% for l in pr.links %}<a href="{{ l.url }}">{{ l.name }}</a>{% endfor %}
+        </div>
+      </div>
+    </article>
+    {% endfor %}
+  </div>
+</section>
+
+<section id="experience" class="section">
+  <h2 class="section-title">Experience</h2>
+  <ul class="timeline timeline-wide">
+    {% for e in cv.experience %}
+    <li>
+      <span class="tl-date">{{ e.date }}</span>
+      <span class="tl-head"><strong>{{ e.role }}</strong>, {{ e.org }}{% if e.place %} <span class="muted small">· {{ e.place }}</span>{% endif %}</span>
+      {% if e.highlight %}<span class="tl-text">{{ e.highlight }}</span>{% endif %}
+    </li>
+    {% endfor %}
+  </ul>
+</section>
+
+<section id="publications" class="section">
+  <h2 class="section-title">Publications</h2>
+  <p class="muted small">† equal contribution. Full list on <a href="{{ a.scholar }}">Google Scholar</a>.</p>
+  {% assign first = "" | split: "" %}{% assign others = "" | split: "" %}
+  {% for p in papers %}{% assign lead_author = p.authors | split: "," | first | remove: "†" | strip %}{% if lead_author == a.name or p.authors contains "Al-Lawati†" %}{% assign first = first | push: p %}{% else %}{% assign others = others | push: p %}{% endif %}{% endfor %}
+  <div class="pub-group">
+    <h3 class="pub-year">First and co-first author</h3>
+    {% for p in first %}{% include pub.html p=p me=me %}{% endfor %}
+  </div>
+  <div class="pub-group">
+    <h3 class="pub-year">Other publications</h3>
+    {% for p in others %}{% include pub.html p=p me=me %}{% endfor %}
+  </div>
+</section>
+
+<section id="skills" class="section grid-2">
+  <div>
+    <h2 class="section-title">Technical Skills</h2>
+    <dl class="skills">
+      {% for sk in cv.skills %}<dt>{{ sk.area }}</dt><dd>{{ sk.items }}</dd>{% endfor %}
+    </dl>
+  </div>
+  <div id="education">
+    <h2 class="section-title">Education</h2>
+    <ul class="timeline">
+      {% for e in cv.education %}
+      <li>
+        {% if e.date %}<span class="tl-date">{{ e.date }}</span>{% endif %}
+        <strong>{{ e.degree }}</strong>
+        <span>{{ e.org }}</span>
       </li>
       {% endfor %}
     </ul>
   </div>
-  {% endfor %}
 </section>
 
 <section id="news" class="section">
@@ -87,63 +144,6 @@ layout: default
     </ul>
   </details>
   {% endif %}
-</section>
-
-<section id="publications" class="section">
-  <div class="section-head">
-    <h2 class="section-title">Publications</h2>
-    <div class="filter" role="group" aria-label="Filter publications">
-      <button type="button" data-filter="selected" aria-pressed="false">Selected</button>
-      <button type="button" data-filter="all" aria-pressed="true">All</button>
-    </div>
-  </div>
-  <p class="muted small">† equal contribution. Full list on <a href="{{ a.scholar }}">Google Scholar</a>.</p>
-
-  {% assign preprints = papers | where: "group", "preprint" %}
-  {% assign reviewed = papers | where_exp: "p", "p.group != 'preprint'" %}
-  {% assign groups = reviewed | group_by: "year" %}
-
-  {% if preprints.size > 0 %}
-  <div class="pub-group">
-    <h3 class="pub-year">Preprints</h3>
-    {% for p in preprints %}{% include pub.html p=p me=me %}{% endfor %}
-  </div>
-  {% endif %}
-
-  {% for g in groups %}
-  <div class="pub-group">
-    <h3 class="pub-year">{{ g.name }}</h3>
-    {% for p in g.items %}{% include pub.html p=p me=me %}{% endfor %}
-  </div>
-  {% endfor %}
-</section>
-
-<section id="experience" class="section grid-2">
-  <div>
-    <h2 class="section-title">Experience</h2>
-    <ul class="timeline">
-      {% for e in cv.experience %}
-      <li>
-        <span class="tl-date">{{ e.date }}</span>
-        <strong>{{ e.role }}</strong>
-        <span>{{ e.org }}</span>
-        {% if e.place %}<span class="muted small">{{ e.place }}</span>{% endif %}
-      </li>
-      {% endfor %}
-    </ul>
-  </div>
-  <div id="education">
-    <h2 class="section-title">Education</h2>
-    <ul class="timeline">
-      {% for e in cv.education %}
-      <li>
-        {% if e.date %}<span class="tl-date">{{ e.date }}</span>{% endif %}
-        <strong>{{ e.degree }}</strong>
-        <span>{{ e.org }}</span>
-      </li>
-      {% endfor %}
-    </ul>
-  </div>
 </section>
 
 <section id="teaching" class="section grid-2">

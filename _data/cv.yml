@@ -11,18 +11,47 @@ experience:
     role: Graduate Researcher
     org: Penn State, College of IST
     place: Advised by Prof. Suhang Wang
+    highlight: Research on AI safety, LLM evaluation, and multimodal privacy, and teaching assistant for undergraduate data science and AI courses.
   - date: Summer 2026
-    role: AI Engineer Intern
+    role: AI Engineering Intern
     org: Capital One
     place: San Jose, CA
+    highlight: Built a multi-agent harness on an open-weight LLM that maps internal GenAI workflows, generates framework diagrams, and audits deviations from them, evaluated against an LLM-judge baseline on a test set curated from legacy documentation.
   - date: Summer 2025
     role: Applied Scientist Intern
     org: Amazon
     place: Seattle, WA
+    highlight: Built the data curation pipeline for fine-tuning a multimodal defect-resolution system on image–attribute pairs, and supported an adaptive agent workflow that automated defect resolution across Amazon departments.
   - date: Summer 2023
     role: Visiting Research Intern
     org: L3S Research Center
     place: Hannover, Germany
+    highlight: Leibniz AI Scholarship.
+  - date: 2020 – 2022
+    role: Head, Infrastructure Software Engineering
+    org: Ministry of Telecommunications and Information Technology
+    place: Muscat, Oman
+    highlight: Reviewed technology proposals and roadmaps across government, and led the technical evaluation that scaled the national school learning platform through the pandemic.
+  - date: 2019 – 2020
+    role: Founder
+    org: Badals.com
+    place: Muscat, Oman
+    highlight: Founded and scaled an e-commerce platform for seamless cross-border purchasing.
+  - date: 2018
+    role: Research Fellow
+    org: United Nations University (UNU-EGOV)
+    place: Guimarães, Portugal
+    highlight: Studied big data applications for government.
+  - date: 2011 – 2018
+    role: Senior Software Engineer / Acting Director
+    org: e-Oman, Information Technology Authority
+    place: Muscat, Oman
+    highlight: Led development of a national data hub on an open-source stack, and architected G‑Cloud, an award-winning government cloud portal that hosts much of the country's government infrastructure.
+  - date: 2005 – 2010
+    role: Associate / Principal Software Developer
+    org: Tritek Solutions (Perficient)
+    place: Fairfax, VA
+    highlight: Implemented business process management systems for financial institutions, including BB&T, MetLife, Medco, and TD Ameritrade.
 
 education:
   - date: 2022 – present
@@ -46,3 +75,9 @@ teaching:
 service:
   - role: Reviewer
     venues: ICLR 2027, WWW 2027, ARR Oct 2026, RecSys 2025, SIGIR 2025, KDD 2024, ICEGOV 2020, ICEGOV 2019
+
+skills:
+  - { area: Research methods, items: "LLM evaluation and red-teaming, adversarial testing, probabilistic modeling (sequential Monte Carlo, MCMC, Bayesian inference), rare-event simulation, graph learning" }
+  - { area: ML and agents, items: "PyTorch, PyTorch Geometric, Hugging Face, vLLM, LangGraph, AutoGen" }
+  - { area: Languages, items: "Python, Java, C/C++, TypeScript, SQL, GraphQL" }
+  - { area: Systems, items: "multi-GPU training and inference, distributed data systems, Spark, Elasticsearch, Redis, Next.js, Spring Boot" }

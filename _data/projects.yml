@@ -1,0 +1,32 @@
+# Selected Research cards on the homepage, in display order.
+# `papers` are slugs from _papers/ (the first one supplies the figure unless `image` is set);
+# `links` are extra buttons such as code or datasets.
+
+- title: Estimating rare failures of black-box LLMs
+  papers: [behavioral-tails, diffusion-perplexity-aware-attacks]
+  problem: Severe LLM failures are too rare for standard testing to catch, and frontier models expose only their outputs.
+  approach: A low-dimensional latent space is mapped into prompts, which gives an explicit, reproducible distribution over inputs. Sequential rare-event simulation then concentrates queries on increasingly severe behavior while preserving the probability under that distribution. A diffusion language model replaces the random mapping, so the sampled prompts read like natural text.
+  result: Estimates the probability of severe behaviors in open-weight and closed frontier models from a small query budget, and shows that natural prompts change the risk estimates substantially.
+
+- title: Moderating agents by interrogation
+  papers: [moderation-by-interrogation]
+  links:
+    - { name: Code, url: "https://github.com/aliwister/Bot-Mod" }
+    - { name: Dataset, url: "https://huggingface.co/datasets/aliwister/Molt-Intent" }
+  problem: A malicious agent can post benign-looking content while pursuing a hidden goal, so content filters miss it.
+  approach: Bot-Mod questions the agent with diagnostic probes and updates a Bayesian posterior over candidate intents, starting from a calibrated content-only prior and stopping once the evidence is sufficient.
+  result: Outperforms content-only moderators, a fine-tuned classifier, and LLM-judge interrogators, both in and out of distribution. Released Molt-Intent, a dataset of benign and malicious agent behavior built from Moltbook.
+
+- title: Privacy leakage in multimodal RAG
+  papers: [multimodal-rag-privacy]
+  links:
+    - { name: Code, url: "https://github.com/aliwister/mrag-attack-eval" }
+  problem: Multimodal RAG connects vision-language models to private image collections, and ordinary prompting may reveal what those collections contain.
+  approach: Black-box attacks that test whether a given image is in the retrieval store and then extract its caption, evaluated across deployment settings and on transformed images.
+  result: Shows that private data leaks through standard model prompting, which motivates privacy-preserving mRAG pipelines.
+
+- title: Contamination-resistant benchmarks
+  papers: [contamination-resistant-benchmarks]
+  problem: Benchmarks leak into pretraining corpora, so high scores stop measuring generalization.
+  approach: Benchmarks that models can run inference on but cannot learn from, built on the asymmetry between how Transformers train and how they infer, with the mathematics needed to make them work across architectures.
+  result: Sets out the properties such benchmarks need and a roadmap for the community to adopt them, as an ICML position paper.
