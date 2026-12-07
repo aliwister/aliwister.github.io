@@ -78,6 +78,6 @@ service:
 
 skills:
   - { area: Research methods, items: "LLM evaluation and red-teaming, adversarial testing, probabilistic modeling (sequential Monte Carlo, MCMC, Bayesian inference), rare-event simulation, graph learning" }
-  - { area: ML and agents, items: "PyTorch, PyTorch Geometric, Hugging Face, vLLM, LangGraph, AutoGen" }
+  - { area: ML and agents, items: "PyTorch, PyTorch Geometric, Hugging Face, vLLM, RL post-training (GRPO, DPO, PPO), LangGraph, AutoGen" }
   - { area: Languages, items: "Python, Java, C/C++, TypeScript, SQL, GraphQL" }
   - { area: Systems, items: "multi-GPU training and inference, distributed data systems, Spark, Elasticsearch, Redis, Next.js, Spring Boot" }
